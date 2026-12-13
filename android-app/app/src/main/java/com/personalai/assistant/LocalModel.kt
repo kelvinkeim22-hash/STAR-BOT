@@ -34,7 +34,6 @@ class LocalModel(private val context: Context) {
         val options = LlmInference.LlmInferenceOptions.builder()
             .setModelPath(modelFile().absolutePath)
             .setMaxTokens(768)
-            .setTopK(40)
             .setTemperature(0.3f)
             .build()
         return LlmInference.createFromOptions(context, options).also { engine = it }

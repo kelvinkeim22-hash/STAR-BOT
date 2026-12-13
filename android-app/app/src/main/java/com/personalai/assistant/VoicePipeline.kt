@@ -24,9 +24,13 @@ class VoicePipeline(private val context: Context) {
     private val dispatcher = ActionDispatcher(context)
     private val scope = CoroutineScope(Dispatchers.Main)
 
-    private var tts: TextToSpeech? = TextToSpeech(context) { status ->
-        if (status == TextToSpeech.SUCCESS) {
-            tts?.language = Locale.getDefault()
+    private var tts: TextToSpeech? = null
+
+    init {
+        tts = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                tts?.language = Locale.getDefault()
+            }
         }
     }
 
