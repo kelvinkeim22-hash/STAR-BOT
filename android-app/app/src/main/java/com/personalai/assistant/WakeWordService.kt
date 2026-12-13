@@ -57,7 +57,7 @@ class WakeWordService : Service() {
         // compiles out of the box — swap for your custom keyword when ready.
         porcupineManager = PorcupineManager.Builder()
             .setAccessKey(BuildConfig.PICOVOICE_ACCESS_KEY)
-            .setKeyword(Porcupine.BuiltInKeyword.PICOVOICE)
+            .setKeyword(Porcupine.BuiltInKeyword.JARVIS)
             .setSensitivity(0.6f)
             .build(applicationContext, callback)
 
